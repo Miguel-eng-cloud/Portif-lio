@@ -1,14 +1,308 @@
-<!DOCTYPE html >
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <title>Teste</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Navalha Dourada - Estilo & Tradição</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d0d0d;
+            color: #d4af37;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%231a1a1a" width="100" height="100"/><path d="M20 50 L80 50" stroke="%23d4af37" stroke-width="0.5" opacity="0.3"/></svg>');
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(212,175,55,0.05) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        header h1 {
+            font-size: 3em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(212,175,55,0.5);
+            position: relative;
+            z-index: 1;
+        }
+        header p {
+            font-size: 1.1em;
+            color: #aaa;
+            margin-top: 8px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SEÇÕES */
+        section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h2 {
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+            margin: 10px auto 0;
+        }
+
+        /* SERVIÇOS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+        .service-item {
+            background: linear-gradient(135deg, #1a1a1a, #111);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .service-item:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.2);
+        }
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+        .service-item h3 {
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+        .service-item .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* GALERIA COM FOTOS REAIS */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .gallery-item {
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(212,175,55,0.4);
+        }
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+        /* Fotos reais de barbearia do Unsplash */
+        .gallery-item:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400'); }
+        .gallery-item:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400'); }
+        .gallery-item:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1621605815971-fbc98d6651c2?w=400'); }
+        .gallery-item:nth-child(4) { background-image: url('https://images.unsplash.com/photo-1567894340315-735d7c361db7?w=400'); }
+        .gallery-item:nth-child(5) { background-image: url('https://images.unsplash.com/photo-1517832606299-7ae9b72a5000?w=400'); }
+        .gallery-item:nth-child(6) { background-image: url('https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400'); }
+
+        /* MAPA */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 250px;
+            border: 0;
+        }
+
+        /* BOTÃO WHATSAPP */
+        .whatsapp-btn {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            background: #25D366;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(37,211,102,0.6);
+        }
+
+        /* HORÁRIOS */
+        .hours-table {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        .hours-table td {
+            padding: 10px;
+            border-bottom: 1px solid #222;
+            font-size: 0.95em;
+        }
+        .hours-table td:last-child {
+            text-align: right;
+            color: #aaa;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+            border-top: 1px solid #111;
+            font-size: 0.9em;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 500px) {
+            header h1 { font-size: 2em; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
 </head>
 <body>
-    <button onclick="calculateIMC()">CALCULAR</button>
-    <script>
-        function calculateIMC() {
-        alert("Funcionou!");
-        }
-    </script>
+
+    <!-- HEADER -->
+    <header>
+        <h1>💈 Navalha Dourada</h1>
+        <p>BARBEARIA PREMIUM • ESTILO & TRADIÇÃO</p>
+    </header>
+
+    <!-- SERVIÇOS -->
+    <section>
+        <h2>✂️ Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-icon">💇</div>
+                <h3>Corte Degradê</h3>
+                <div class="price">R$ 35</div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🧔</div>
+                <h3>Barba Completa</h3>
+                <div class="price">R$ 25</div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">✨</div>
+                <h3>Corte + Barba</h3>
+                <div class="price">R$ 50</div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">💆</div>
+                <h3>Hidratação</h3>
+                <div class="price">R$ 40</div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🎨</div>
+                <h3>Coloração</h3>
+                <div class="price">R$ 45</div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">👶</div>
+                <h3>Corte Infantil</h3>
+                <div class="price">R$ 25</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA COM FOTOS REAIS -->
+    <section>
+        <h2>📸 Nossos Trabalhos</h2>
+        <div class="gallery">
+            <div class="gallery-item" title="Corte Degradê"></div>
+            <div class="gallery-item" title="Barba Completa"></div>
+            <div class="gallery-item" title="Corte Moderno"></div>
+            <div class="gallery-item" title="Estilo Clássico"></div>
+            <div class="gallery-item" title="Barba Desenhada"></div>
+            <div class="gallery-item" title="Corte + Barba"></div>
+        </div>
+        <p style="text-align:center;color:#888;margin-top:15px;font-size:0.9em;">
+            📸 Fotos reais dos nossos trabalhos • Clique para ampliar
+        </p>
+    </section>
+
+    <!-- HORÁRIOS -->
+    <section>
+        <h2>🕐 Horários</h2>
+        <table class="hours-table">
+            <tr><td>Segunda</td><td>09:00 - 19:00</td></tr>
+            <tr><td>Terça</td><td>09:00 - 19:00</td></tr>
+            <tr><td>Quarta</td><td>09:00 - 19:00</td></tr>
+            <tr><td>Quinta</td><td>09:00 - 20:00</td></tr>
+            <tr><td>Sexta</td><td>09:00 - 21:00</td></tr>
+            <tr><td>Sábado</td><td>08:00 - 18:00</td></tr>
+            <tr><td style="color:#d4af37;font-weight:bold;">Domingo</td><td style="color:#d4af37;">Fechado</td></tr>
+        </table>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section>
+        <h2>📍 Onde Estamos</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.097700000000!2d-46.6539054844063!3d-23.564616200000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da6b0bf5%3A0x9e4c0c4c4a4c4c4c!2sAv.%20Paulista%2C%201000%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1699999999999" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="text-align:center;color:#888;margin-top:10px;">📍 Av. Paulista, 1000 - Bela Vista, São Paulo - SP</p>
+    </section>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20agendar%20um%20horário!" class="whatsapp-btn" target="_blank">
+        📱 AGENDAR AGORA PELO WHATSAPP
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        💈 Barbearia Navalha Dourada © 2024 | Av. Paulista, 1000 - SP | (11) 99999-9999
+    </footer>
+
 </body>
-</html>
+    </html>
